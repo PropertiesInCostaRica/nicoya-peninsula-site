@@ -281,3 +281,6 @@ footer{background:var(--night)}
 .card.post .eyebrow{margin-top:4px}
 .card.post h3{font-size:22px}
 .band .ticks li{color:#fff}
+
+#cont,#photos{scroll-margin-top:90px}
+html{scroll-behavior:smooth}
