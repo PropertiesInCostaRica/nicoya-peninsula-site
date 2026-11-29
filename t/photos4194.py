@@ -24,6 +24,9 @@ NAMES = ['palacio-musical-hero.jpg','palacio-musical-aerial-view.webp','palacio-
 
 def fetch(name, dest):
     url = SRC + urllib.parse.quote(name)
+    if name.endswith('.webp'):
+        # the server cannot read webp: get it as JPG through the wsrv.nl image service
+        url = 'https://wsrv.nl/?url=' + urllib.parse.quote(url, safe='') + '&output=jpg&q=90'
     req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
     with urllib.request.urlopen(req, timeout=60) as r, open(dest, 'wb') as f:
         f.write(r.read())
@@ -67,8 +70,8 @@ if not (T['pil'] or T['convert']):
     print('!! No PIL and no ImageMagick: cannot convert. Stop.'); sys.exit(1)
 work = '/root/pm4194'; os.makedirs(work, exist_ok=True)
 if not APPLY:
-    fetch(NAMES[1], work + '/test.webp')
-    to_jpg(work + '/test.webp', work + '/test.jpg', work + '/test_t.jpg', T)
+    fetch(NAMES[1], work + '/test_raw.jpg')
+    to_jpg(work + '/test_raw.jpg', work + '/test.jpg', work + '/test_t.jpg', T)
     print('@@ Test download and conversion OK:', os.path.getsize(work + '/test.jpg'), 'bytes')
     page = open(PAGE, encoding='utf-8', errors='surrogateescape').read()
     print('@@ Page has', page.count('<p class="photo">'), 'photo blocks and', page.count('ultimate-estate/opt/thumbs/'), 'thumbnails now')
@@ -77,8 +80,7 @@ if not APPLY:
 os.makedirs(DIR + '/thumbs', exist_ok=True)
 ok = []
 for i, n in enumerate(NAMES, 1):
-    ext = '.webp' if n.endswith('.webp') else '.jpg'
-    raw = '%s/%d%s' % (work, i, ext)
+    raw = '%s/%d.jpg' % (work, i)
     try:
         fetch(n, raw)
         to_jpg(raw, '%s/%d.jpg' % (DIR, i), '%s/thumbs/%d.jpg' % (DIR, i), T)
