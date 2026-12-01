@@ -11,7 +11,10 @@ EV = ['properties/guanacaste/for_sale/modern-tropical-pool-home.html',
       'properties/guanacaste/for_sale/golf-view-residence-conchal.html',
       'properties/guanacaste/for_sale/beach-villa-avellanas.html',
       'properties/guanacaste/for_sale/golf-villa-conchal.html',
-      'properties/guanacaste/for_sale/hacienda-estate-playa-grande.html']
+      'properties/guanacaste/for_sale/hacienda-estate-playa-grande.html',
+      'properties/guanacaste/for_sale/contemporary-pool-home-playa-grande.html',
+      'properties/guanacaste/for_sale/beachfront-estate-pinilla.html',
+      'properties/guanacaste/for_sale/investment-home-playa-grande.html']
 ALWAYS = ['luxury_estates_in_costa_rica.html', 'homes/sea_side_homes.html']
 # Area pages where PCR has no own listings: Cynthia's can stay first and Featured there
 # Mirtha: only on Beach it matters that PCR and Klaudia listings go first

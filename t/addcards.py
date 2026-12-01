@@ -6,7 +6,7 @@ import os, re, sys, glob, time, shutil
 W = '/var/www/propertiesincostarica.com/web/'
 P = sys.argv[1].replace('https://www.propertiesincostarica.com/', '').lstrip('/')
 IDS = [x.lstrip('#') for x in sys.argv[2:]]
-EV = ['modern-tropical-pool-home','tamarindo-pool-home','modern-home-casita-tamarindo','ocean-view-estate-flamingo','courtyard-home-playa-grande','golf-view-residence-conchal','beach-villa-avellanas','golf-villa-conchal']
+EV = ['modern-tropical-pool-home','tamarindo-pool-home','modern-home-casita-tamarindo','ocean-view-estate-flamingo','courtyard-home-playa-grande','golf-view-residence-conchal','beach-villa-avellanas','golf-villa-conchal','contemporary-pool-home-playa-grande','beachfront-estate-pinilla','investment-home-playa-grande']
 INI = '<!--###################INI#####################-->'; FIN = '<!--###################FIN#####################-->'
 def rd(f): return open(f, encoding='utf-8', errors='surrogateescape').read()
 s = rd(W + P)

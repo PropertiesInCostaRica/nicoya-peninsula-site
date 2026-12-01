@@ -10,7 +10,10 @@ EV = ['properties/guanacaste/for_sale/modern-tropical-pool-home.html',
       'properties/guanacaste/for_sale/courtyard-home-playa-grande.html',
       'properties/guanacaste/for_sale/golf-view-residence-conchal.html',
       'properties/guanacaste/for_sale/beach-villa-avellanas.html',
-      'properties/guanacaste/for_sale/golf-villa-conchal.html']
+      'properties/guanacaste/for_sale/golf-villa-conchal.html',
+      'properties/guanacaste/for_sale/contemporary-pool-home-playa-grande.html',
+      'properties/guanacaste/for_sale/beachfront-estate-pinilla.html',
+      'properties/guanacaste/for_sale/investment-home-playa-grande.html']
 INI = '<!--###################INI#####################-->'
 FIN = '<!--###################FIN#####################-->'
 def card(rel):
