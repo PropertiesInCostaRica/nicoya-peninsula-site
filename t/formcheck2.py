@@ -17,7 +17,7 @@ def show(path):
 print('=== 1. Paginas con el formulario "List Your Property" y a donde envian')
 acts = set()
 for p in glob.glob(ROOT + '/**/*.htm*', recursive=True):
-    if '/blog/' in p:
+    if '/blog/' in p or not os.path.isfile(p):
         continue
     t = open(p, encoding='utf-8', errors='replace').read()
     if 'List Your Property' in t and '<form' in t:
@@ -36,7 +36,7 @@ for a in seen:
         path = re.sub(r'https?://[^/]+', '', path)
     cand = ROOT + path if path.startswith('/') else None
     if not cand or not os.path.exists(cand):
-        hits = glob.glob(ROOT + '/**/' + os.path.basename(path), recursive=True)
+        hits = [h for h in glob.glob(ROOT + '/**/' + os.path.basename(path), recursive=True) if os.path.isfile(h)]
         cand = hits[0] if hits else None
     print('-- ' + a + ' -> ' + (cand.replace(ROOT, '') if cand else 'NO ENCONTRADO'))
     if cand:
@@ -44,7 +44,7 @@ for a in seen:
 
 print('\n=== 3. Archivos que mencionan "List Your Property" o "Mail Request" en PHP')
 for p in glob.glob(ROOT + '/**/*.php', recursive=True):
-    if '/blog/' in p:
+    if '/blog/' in p or not os.path.isfile(p):
         continue
     t = open(p, encoding='utf-8', errors='replace').read()
     if 'Mail Request' in t or 'size_land' in t:
