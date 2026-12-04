@@ -15,4 +15,15 @@ for db, table in (('db11', 'mails'), ('db11', 'join_email_list'), ('c1dbcrreales
         if r.strip():
             vals = r.split('\t')
             print('  - ' + ' | '.join('%s=%s' % (c, v) for c, v in zip(cols, vals) if v and v != 'NULL'))
+import re
+print('=== Formularios: a quien envian cada mensaje (mailer.php y p_recaptcha.php)')
+import glob as _g
+for f in _g.glob('/var/www/propertiesincostarica.com/web/properties/forms/cgi/*.php'):
+    t = open(f, errors='ignore').read()
+    mails = sorted(set(re.findall(r'[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}', t)))
+    hdr = [l.strip()[:120] for l in t.split('\n') if re.search(r'(?i)(bcc|cc:|destin|mail\(|insert into|curl|http)', l)][:25]
+    if mails or hdr:
+        print('  -- ' + f.split('/')[-1])
+        if mails: print('     correos en el archivo: ' + ', '.join(mails))
+        for l in hdr: print('     ' + l)
 print('LISTO (solo lectura, no se cambio nada)')
