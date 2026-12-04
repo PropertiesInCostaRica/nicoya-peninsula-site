@@ -22,11 +22,14 @@ for t in ('mails', 'join_email_list'):
     em = pick(cs, 'email', 'mail', 'correo')
     fn = pick(cs, 'first_name', 'firstname', 'name', 'nombre')
     ln = pick(cs, 'last_name', 'lastname', 'apellido')
-    dt = pick(cs, 'date', 'fecha', 'created', 'timestamp', 'time', kind='date|time|int')
+    dt = pick(cs, 'fecha', 'created_at', 'created', 'date_sent', 'timestamp', kind='date|time|int|char|text')
     print('   usando: email=%s  nombre=%s  apellido=%s  fecha=%s' % (em, fn, ln, dt))
     if not em or not dt: print('   (no encontre email o fecha en esta tabla, la salto)'); continue
-    dtype = [ty for n, ty in cs if n == dt][0]
-    cond = ("FROM_UNIXTIME(%s) BETWEEN '%s' AND '%s'" if 'int' in dtype.lower() else "%s BETWEEN '%s' AND '%s'") % (dt, START, END)
+    dtype = [ty for n, ty in cs if n == dt][0].lower()
+    print('   tipo de fecha: %s | ejemplos: %s' % (dtype, sh("mysql -N -B -e 'SELECT %s FROM %s ORDER BY id DESC LIMIT 3' %s" % (dt, t, DB)).strip().replace('\n', ' / ')))
+    if 'int' in dtype: cond = "FROM_UNIXTIME(%s) BETWEEN '%s' AND '%s'" % (dt, START, END)
+    elif 'char' in dtype or 'text' in dtype: cond = "LEFT(%s,10) BETWEEN '%s' AND '%s'" % (dt, START[:10], END[:10])
+    else: cond = "%s BETWEEN '%s' AND '%s'" % (dt, START, END)
     sel = ', '.join([em, fn or "''", ln or "''"])
     out = sh("mysql -N -B -e \"SELECT %s FROM %s WHERE %s\" %s" % (sel, t, cond, DB))
     n = 0
