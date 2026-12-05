@@ -4,7 +4,7 @@ import os, subprocess, glob
 cands = ['/var/www/propertiesincostarica.com/web/blog/wp-load.php'] + glob.glob('/var/www/*/web/blog/wp-load.php') + glob.glob('/var/www/*/blog/wp-load.php')
 WL = next((c for c in cands if os.path.exists(c)), None)
 if not WL: raise SystemExit('No encontre wp-load.php del blog')
-IMG = 'https://cdn.pixabay.com/photo/2017/07/30/15/49/red-flowers-2554689_1280.jpg'   # Pixabay, free license, no attribution required
+IMG = 'https://cdn.pixabay.com/photo/2016/01/08/16/54/santa-claus-1128644_1280.jpg'   # Pixabay, free license, no attribution required
 IMG2 = 'https://cdn.propertiesincostarica.com/properties/Images/ocean-setting/opt2/photo-1.jpg'   # fallback: PCR photo
 TITLE = 'Christmas and New Year in Costa Rica: Traditions, Festivals and Where to Go'
 SLUG = 'christmas-new-year-costa-rica-2026'
@@ -76,7 +76,7 @@ if (!$u) { $a = get_users(array('role'=>'administrator','number'=>1)); $u = $a ?
 $body = file_get_contents('/root/blogxmas_body.html');
 $id = wp_insert_post(array('post_title'=>'%s','post_name'=>'%s','post_content'=>$body,'post_status'=>'draft','post_author'=>$u?$u->ID:1), true);
 if (is_wp_error($id)) { echo "ERROR: ".$id->get_error_message()."\n"; exit; }
-$alt = 'Pascua (poinsettia), the Christmas flower of Costa Rica';
+$alt = 'Santa Claus relaxing in a hammock on the beach';
 $att = media_sideload_image('%s', $id, $alt, 'id');
 if (is_wp_error($att)) { echo "Foto 1 no se pudo bajar, uso la de respaldo\n"; $alt = 'Ocean view terrace in Tango Mar, Costa Rica'; $att = media_sideload_image('%s', $id, $alt, 'id'); }
 if (is_wp_error($att)) { echo "FOTO ERROR: ".$att->get_error_message()."\n"; }
