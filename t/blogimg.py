@@ -5,8 +5,8 @@ cands = ['/var/www/propertiesincostarica.com/web/blog/wp-load.php'] + glob.glob(
 WL = next((c for c in cands if os.path.exists(c)), None)
 if not WL: raise SystemExit('No encontre wp-load.php del blog')
 SLUG = 'christmas-new-year-costa-rica-2026'
-IMG = 'https://cdn.pixabay.com/photo/2017/08/06/23/43/sea-2597633_1280.jpg'   # Pixabay, free license
-ALT = 'Christmas tree lights on a pier over the ocean at sunset'
+IMG = 'https://www.propertiesincostarica.com/images/title-bg-1672.jpg'   # PCR's own beach photo (beach.html)
+ALT = 'Beach and turquoise ocean on the Pacific coast of Costa Rica'
 php = r'''<?php
 require '%s';
 require_once ABSPATH.'wp-admin/includes/media.php';
