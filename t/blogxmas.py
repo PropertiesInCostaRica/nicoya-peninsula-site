@@ -4,7 +4,8 @@ import os, subprocess, glob
 cands = ['/var/www/propertiesincostarica.com/web/blog/wp-load.php'] + glob.glob('/var/www/*/web/blog/wp-load.php') + glob.glob('/var/www/*/blog/wp-load.php')
 WL = next((c for c in cands if os.path.exists(c)), None)
 if not WL: raise SystemExit('No encontre wp-load.php del blog')
-IMG = 'https://cdn.propertiesincostarica.com/properties/Images/ocean-setting/opt2/photo-1.jpg'
+IMG = 'https://cdn.pixabay.com/photo/2017/07/30/15/49/red-flowers-2554689_1280.jpg'   # Pixabay, free license, no attribution required
+IMG2 = 'https://cdn.propertiesincostarica.com/properties/Images/ocean-setting/opt2/photo-1.jpg'   # fallback: PCR photo
 TITLE = 'Christmas and New Year in Costa Rica: Traditions, Festivals and Where to Go'
 SLUG = 'christmas-new-year-costa-rica-2026'
 BODY = r'''<h2>A Tico Christmas in the Sunshine</h2>
@@ -75,17 +76,19 @@ if (!$u) { $a = get_users(array('role'=>'administrator','number'=>1)); $u = $a ?
 $body = file_get_contents('/root/blogxmas_body.html');
 $id = wp_insert_post(array('post_title'=>'%s','post_name'=>'%s','post_content'=>$body,'post_status'=>'draft','post_author'=>$u?$u->ID:1), true);
 if (is_wp_error($id)) { echo "ERROR: ".$id->get_error_message()."\n"; exit; }
-$att = media_sideload_image('%s', $id, 'Ocean view terrace in Tango Mar, Costa Rica', 'id');
+$alt = 'Pascua (poinsettia), the Christmas flower of Costa Rica';
+$att = media_sideload_image('%s', $id, $alt, 'id');
+if (is_wp_error($att)) { echo "Foto 1 no se pudo bajar, uso la de respaldo\n"; $alt = 'Ocean view terrace in Tango Mar, Costa Rica'; $att = media_sideload_image('%s', $id, $alt, 'id'); }
 if (is_wp_error($att)) { echo "FOTO ERROR: ".$att->get_error_message()."\n"; }
 else {
   set_post_thumbnail($id, $att);
   $src = wp_get_attachment_url($att);
-  $img = '<p><img class="aligncenter size-full" src="'.$src.'" alt="Ocean view terrace in Tango Mar, Costa Rica" width="1200" height="900" /></p>'."\n";
+  $img = '<p><img class="aligncenter size-full" src="'.$src.'" alt="'.$alt.'" /></p>'."\n";
   wp_update_post(array('ID'=>$id,'post_content'=>$img.$body));
 }
 wp_update_post(array('ID'=>$id,'post_status'=>'publish'));
 echo "PUBLICADO: ".get_permalink($id)."\n";
-''' % (WL, SLUG, TITLE.replace("'", "\\'"), SLUG, IMG)
+''' % (WL, SLUG, TITLE.replace("'", "\\'"), SLUG, IMG, IMG2)
 open('/root/blogxmas_body.html', 'w').write(BODY)
 open('/root/blogxmas.php', 'w').write(php)
 r = subprocess.run(['php', '/root/blogxmas.php'], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, universal_newlines=True)
