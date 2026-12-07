@@ -36,4 +36,11 @@ for db in dbs:
         print(sh("mysql -N -e \"SELECT CONCAT('     ',username,' | ',email,' | admin=',is_superuser,' | ultimo ingreso=',IFNULL(last_login,'nunca')) FROM auth_user WHERE is_active=1 ORDER BY last_login DESC\" %s" % db))
 if not dbs:
     print('   (no pude leer MySQL en este servidor)')
+print('\n7. Donde aparece Daniel (correos dmunoz / dmblocks) en codigo y configuracion:')
+hits = sh("grep -rIn --exclude-dir=node_modules --exclude-dir=.git --exclude-dir=site-packages --exclude-dir=static --exclude-dir=media --exclude-dir=Images -iE 'dmblocks|dmunoz' /home /var/www /etc /root 2>/dev/null | grep -v checkaccess | cut -c1-200 | head -40", 170)
+print(hits or '   (no aparece en ningun archivo)')
+print('\n8. Correos de Daniel en la base de datos:')
+for db in dbs:
+    n = sh("mysqldump --skip-extended-insert --no-create-info %s 2>/dev/null | grep -ciE 'dmblocks|dmunoz'" % db, 170)
+    if n and n != '0': print('   %s: %s filas' % (db, n))
 print('\nLISTO (no se cambio nada)')
