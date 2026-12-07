@@ -11,12 +11,25 @@ user = input('Correo que enviara los emails del Listing System: ').strip()
 if not re.match(r'^[^@\s]+@[^@\s]+\.[a-z]{2,}$', user):
     print('Correo no valido. No cambie nada.'); raise SystemExit
 pw = getpass.getpass('Contrasena de aplicacion de Google (16 letras, no se ve al escribir): ').replace(' ', '')
-print('Probando el inicio de sesion...')
-try:
-    s = smtplib.SMTP_SSL('smtp.gmail.com', 465, context=ssl.create_default_context(), timeout=30)
-    s.login(user, pw)
-except Exception as e:
-    print('No funciono el inicio de sesion (%s). No cambie nada.' % e.__class__.__name__); raise SystemExit
+print('Probando el inicio de sesion... (la clave tiene %d letras)' % len(pw))
+if len(pw) != 16:
+    print('La clave debe tener 16 letras. No se pego bien. No cambie nada.'); raise SystemExit
+s, err, port = None, [], 465
+for port in (465, 587):
+    try:
+        if port == 465:
+            s = smtplib.SMTP_SSL('smtp.gmail.com', 465, context=ssl.create_default_context(), timeout=30)
+        else:
+            s = smtplib.SMTP('smtp.gmail.com', 587, timeout=30); s.ehlo(); s.starttls(context=ssl.create_default_context()); s.ehlo()
+        s.login(user, pw)
+        break
+    except Exception as e:
+        err.append('puerto %d: %s %s' % (port, e.__class__.__name__, str(e)[:150])); s = None
+if not s:
+    print('No funciono el inicio de sesion. No cambie nada.')
+    for x in err: print('   ' + x)
+    raise SystemExit
+print('Inicio de sesion OK por el puerto %d' % port)
 msg = EmailMessage()
 msg['From'] = 'Sistemas de Listado <%s>' % user
 msg['To'] = 'admin@propertiesincostarica.com'
@@ -31,7 +44,7 @@ shutil.copy2(ENV, bk); os.chmod(bk, 0o600)
 def setv(t, k, v):
     line = '%s=%s' % (k, v)
     return re.sub(r'(?m)^%s=.*$' % k, lambda m: line, t) if re.search(r'(?m)^%s=' % k, t) else t.rstrip('\n') + '\n' + line + '\n'
-for k, v in (('MAIL_MAILER', 'smtp'), ('MAIL_HOST', 'smtp.gmail.com'), ('MAIL_PORT', '465'), ('MAIL_ENCRYPTION', 'ssl'),
+for k, v in (('MAIL_MAILER', 'smtp'), ('MAIL_HOST', 'smtp.gmail.com'), ('MAIL_PORT', str(port)), ('MAIL_ENCRYPTION', 'ssl' if port == 465 else 'tls'),
              ('MAIL_USERNAME', user), ('MAIL_PASSWORD', pw), ('MAIL_FROM_ADDRESS', user)):
     t = setv(t, k, v)
 st = os.stat(ENV)
