@@ -12,8 +12,8 @@ if not re.match(r'^[^@\s]+@[^@\s]+\.[a-z]{2,}$', user):
     print('Correo no valido. No cambie nada.'); raise SystemExit
 raw = getpass.getpass('Contrasena de aplicacion de Google (16 letras, no se ve al escribir): ')
 # if more text came with the paste, keep only the 16 letter key (groups of 4 like "abcd efgh ijkl mnop")
-found = re.findall(r'(?<![a-z])([a-z]{4}) ?([a-z]{4}) ?([a-z]{4}) ?([a-z]{4})(?![a-z])', raw)
-pw = ''.join(found[-1]) if found else raw.replace(' ', '')
+found = [''.join(g) for g in re.findall(r'(?<![A-Za-z])([a-z]{4}) ([a-z]{4}) ([a-z]{4}) ([a-z]{4})(?![A-Za-z])', raw)] + re.findall(r'(?<![A-Za-z])([a-z]{16})(?![A-Za-z])', raw)
+pw = found[-1] if found else raw.replace(' ', '')
 if found and len(raw.replace(' ', '')) != 16:
     print('Se pego texto extra; use solo la clave de 16 letras que venia en lo pegado.')
 print('Probando el inicio de sesion... (la clave tiene %d letras)' % len(pw))
