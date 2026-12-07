@@ -10,7 +10,12 @@ ENV = '/var/www/html/.env'
 user = input('Correo que enviara los emails del Listing System: ').strip()
 if not re.match(r'^[^@\s]+@[^@\s]+\.[a-z]{2,}$', user):
     print('Correo no valido. No cambie nada.'); raise SystemExit
-pw = getpass.getpass('Contrasena de aplicacion de Google (16 letras, no se ve al escribir): ').replace(' ', '')
+raw = getpass.getpass('Contrasena de aplicacion de Google (16 letras, no se ve al escribir): ')
+# if more text came with the paste, keep only the 16 letter key (groups of 4 like "abcd efgh ijkl mnop")
+found = re.findall(r'(?<![a-z])([a-z]{4}) ?([a-z]{4}) ?([a-z]{4}) ?([a-z]{4})(?![a-z])', raw)
+pw = ''.join(found[-1]) if found else raw.replace(' ', '')
+if found and len(raw.replace(' ', '')) != 16:
+    print('Se pego texto extra; use solo la clave de 16 letras que venia en lo pegado.')
 print('Probando el inicio de sesion... (la clave tiene %d letras)' % len(pw))
 if len(pw) != 16:
     print('La clave debe tener 16 letras. No se pego bien. No cambie nada.'); raise SystemExit
