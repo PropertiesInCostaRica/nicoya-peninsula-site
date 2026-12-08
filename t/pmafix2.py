@@ -1,7 +1,7 @@
 import subprocess,os,re,shutil,time,http.client,ssl
 def run(c): return subprocess.run(["bash","-c",c],stdout=subprocess.PIPE,stderr=subprocess.STDOUT,universal_newlines=True,timeout=120)
 print("== Donde esta configurado /phpmyadmin ==")
-hits=run("grep -rnis 'alias[[:space:]]\\+/phpmyadmin' /etc/apache2/ 2>/dev/null").stdout.strip()
+hits=run("grep -Rnis 'alias[[:space:]]\\+/phpmyadmin' /etc/apache2/ 2>/dev/null").stdout.strip()
 print(hits or "no encontrado")
 tgt=re.findall(r'[Aa]lias\s+/phpmyadmin\S*\s+"?([^"\s]+)',hits)
 for t in set(tgt):
