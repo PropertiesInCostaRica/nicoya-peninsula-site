@@ -1,7 +1,7 @@
 import subprocess,glob,os,pwd
 IP="186.176.232.104"
 def run(c):
-    try: return subprocess.run(c,capture_output=True,text=True,timeout=30).stdout
+    try: return subprocess.run(c,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,universal_newlines=True,timeout=30).stdout
     except Exception as e: return str(e)
 print("== Lineas de ingreso de esa IP (auth.log) ==")
 lines=[]
@@ -20,7 +20,7 @@ try:
         for l in open(ak):
             l=l.strip()
             if not l or l.startswith("#"): continue
-            fp=subprocess.run(["ssh-keygen","-lf","/dev/stdin"],input=l,capture_output=True,text=True).stdout.strip()
+            fp=subprocess.run(["ssh-keygen","-lf","/dev/stdin"],input=l,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,universal_newlines=True).stdout.strip()
             print(fp)
 except KeyError: print("no existe usuario git")
 print("\n== Ultimos ingresos de git ==")
