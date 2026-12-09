@@ -8,7 +8,7 @@ def get(host,p):
 TXT=run("grep -rlI 'founded in 1999 by' "+MAIN+" --include=*.html --include=*.htm --include=*.dwt --include='*OLD*' 2>/dev/null").split()
 TXT=[f for f in TXT if os.path.isfile(f)]
 LINKS=[f for f in run("grep -rlI 'real_estate_professional_arturo_guzman' "+MAIN+" --include=*.html --include=*.htm 2>/dev/null").split() if not f.endswith("real_estate_professional_arturo_guzman.html")]
-print("== 1. Paginas con 'founded in 1999 by' (se cambia a 'founded in 1999') ==")
+print("== 1. Paginas con 'founded in 1999 by' (se cambia a 'co-founded in 1999 by Mirtha Gomez and Arturo Guzman') ==")
 for f in TXT: print(" ",f.replace(MAIN,""))
 print("\n== 2. Pagina biografia de Art: /real_estate_professional_arturo_guzman.html -> se redirige a /our.html ==")
 print("   Paginas que la enlazan (se quita solo el enlace):")
@@ -23,8 +23,8 @@ def save(f):
     d=bk+f; os.makedirs(os.path.dirname(d),exist_ok=True); shutil.copy2(f,d)
 for f in TXT:
     s=open(f,errors="ignore").read(); o=s
-    s=re.sub(r'founded in 1999 by\s*(?:<a[^>]*>)?\s*Arturo\s+Guzman\s*(?:</a>)?',"founded in 1999",s)
-    s=re.sub(r'founded in 1999\s*,\s*a\s+(?:<a[^>]*>)?\s*visionary.*?market\s+in\s+Costa\s+Rica\s*\.',"founded in 1999.",s,flags=re.S|re.I)
+    s=re.sub(r'founded in 1999 by\s*(?:<a[^>]*>)?\s*Arturo\s+Guzman\s*(?:</a>)?',"co-founded in 1999 by Mirtha Gomez and Arturo Guzman",s)
+    s=re.sub(r'Arturo Guzman\s*,\s*a\s+(?:<a[^>]*>)?\s*visionary.*?market\s+in\s+Costa\s+Rica\s*\.',"Arturo Guzman.",s,flags=re.S|re.I)
     s=re.sub(r"(?:Arturo|Art)'s\s+and\s+the\s+Company's","the Company's",s)
     if s!=o: save(f); open(f,"w").write(s); print("Cambiado:",f.replace(MAIN,""))
 for f in LINKS:
