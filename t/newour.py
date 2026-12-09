@@ -62,7 +62,7 @@ def region(t, name, new):
 head = ('\n<title>About Us | Properties in Costa Rica</title>\n<link rel="canonical" href="%s">\n<meta name="description" content="%s">\n'
         '<meta property="og:url" content="%s">\n<meta property="og:image" content="%s">\n') % (URL, DESC, URL, IMG)
 t = region(t, 'doctitle', head)
-t = region(t, 'head', CSS)
+t = region(t, 'head', '<style>' + CSS + '</style>\n')
 t = region(t, 'title', TITLE)
 t = t.replace('<p>Answers to the questions buyers ask most about owning property and living in Costa Rica.</p>', '<p>%s</p>' % SUB, 1)
 t = region(t, 'content', '<div class="art-pcr">\n' + ART + '\n</div>\n')
