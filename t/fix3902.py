@@ -13,7 +13,19 @@ DESC = ('<p>Picture your own private hilltop in Atenas, with wide mountain and v
         'a private tennis court, an outdoor shower and dozens of fruit trees: mango, banana, avocado, lemon, guava and more.</p>\n'
         '                <p>It works as a full time home, a place to retire, a family gathering spot or a vacation rental. '
         'The owner has already rented it for events and on Airbnb. Atenas is known for its mild, spring like weather all year, '
-        'and the house is just 8 minutes from town and about 40 minutes from the airport and from Santa Ana.</p>')
+        'and the house is just 8 minutes from town and about 40 minutes from the airport and from Santa Ana.</p>\n\n'
+        '                <h2>Highlights:</h2>\n'
+        '                  <ul>\n'
+        '                    <li>Mountain and valley views from every room</li>\n'
+        '                    <li>700 m2 home on 1 hectare (2.47 acres)</li>\n'
+        '                    <li>4 bedrooms and 3.5 bathrooms</li>\n'
+        '                    <li>Pool, Jacuzzi and private tennis court</li>\n'
+        '                    <li>Dozens of fruit trees</li>\n'
+        '                    <li>Built in 2007, 100% concrete construction</li>\n'
+        '                    <li>Already rented for events and on Airbnb</li>\n'
+        '                    <li>No HOA</li>\n'
+        '                    <li>8 minutes from Atenas, about 40 minutes from the airport</li>\n'
+        '                  </ul>')
 META = ('Atenas mountain view home on 1 hectare: 4 bedrooms, 3.5 baths, pool, Jacuzzi, tennis court and fruit trees. '
         '8 minutes from town, 40 minutes from the airport.')
 
