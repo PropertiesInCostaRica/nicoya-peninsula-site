@@ -29,4 +29,11 @@ print("@@STATUS:", [t for t in tabs if "status" in t])
 '''
 open('/tmp/diag4126.py', 'w').write(code)
 print(sh('cd /home/dapps/pcrappsearch && python2 manage.py shell < /tmp/diag4126.py 2>&1 | grep -o -E "@@.*|Error.*" | sed "s/^@@//" | cut -c1-3000'))
+print('== cuando se quito (historial de cambios) ==')
+print(sh("cat /root/pcr-git-respaldo.sh 2>/dev/null | head -5"))
+for d in (W, '/root/pcr-git', '/root/web-git'):
+    out = sh("cd %s 2>/dev/null && git log -S catalinasvilla --format='%%ad %%h %%s' --date=iso -- . 2>/dev/null | head -10" % d)
+    if out: print(d + ':\n' + out)
+print(sh("grep -l catalinasvilla /root/respaldos/* 2>/dev/null | head -10"))
+print(sh("ls -la --time-style=long-iso " + W + "properties/catalinas/for_rent/catalinasvilla.html"))
 print('LISTO')
