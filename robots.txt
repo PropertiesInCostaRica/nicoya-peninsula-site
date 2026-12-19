@@ -1,2 +1,4 @@
 User-agent: *
 Disallow: /clientes/
+
+Sitemap: https://www.properties-in-costa-rica.com/sitemap.xml
