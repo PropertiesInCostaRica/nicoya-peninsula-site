@@ -4,8 +4,16 @@
 import subprocess, os, re
 ID = 583
 if os.geteuid() != 0: raise SystemExit('ERROR: corra esto con sudo')
+import glob
+cands = [p for p in glob.glob('/var/www/*/.env') + glob.glob('/var/www/*/*/.env') + glob.glob('/home/*/*/.env') + glob.glob('/srv/*/.env') if 'DB_DATABASE' in open(p, errors='replace').read()]
+if not cands:
+    print('El Listing System NO esta en este servidor (' + subprocess.run('hostname', stdout=subprocess.PIPE, universal_newlines=True).stdout.strip() + ').')
+    print('Sitios web aqui:', ' '.join(sorted(glob.glob('/var/www/*'))))
+    raise SystemExit
+print('Configuracion del Listing System:', cands[0])
+ROOT = os.path.dirname(cands[0])
 E = {}
-for l in open('/var/www/html/.env', errors='replace'):
+for l in open(cands[0], errors='replace'):
     m = re.match(r'\s*([A-Z0-9_]+)\s*=\s*(.*)', l)
     if m: E[m.group(1)] = m.group(2).strip().strip('"\'')
 env = dict(os.environ, MYSQL_PWD=E.get('DB_PASSWORD', ''))
@@ -33,5 +41,5 @@ for t in tabs:
             print('\n-- %s (%s filas)' % (t, n))
             print(my("SELECT * FROM `%s` WHERE `%s`=%d ORDER BY 1 LIMIT 80" % (t, c, ID)))
 print('\n== Carpetas o archivos con 583 en el sistema:')
-print(subprocess.run("find /var/www/html/storage /var/www/html/public -path '*583*' 2>/dev/null | head -60", shell=True, stdout=subprocess.PIPE, universal_newlines=True).stdout or '(nada)')
+print(subprocess.run("find %s/storage %s/public -path '*583*' 2>/dev/null | head -60" % (ROOT, ROOT), shell=True, stdout=subprocess.PIPE, universal_newlines=True).stdout or '(nada)')
 print('LISTO (no se cambio nada)')
