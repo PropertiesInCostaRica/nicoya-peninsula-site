@@ -31,7 +31,7 @@ def save(p, s):
 
 # 1. Property page
 s = rd(PAGE); t = s
-t = t.replace('US$464,000', NEW).replace('US$460,000', NEW).replace('$464,000', NEW).replace('464,000', NEW.replace('US$','')).replace('460,000', NEW.replace('US$',''))
+t = t.replace('US$359,000', NEW).replace('$359,000', NEW).replace('US$464,000', NEW).replace('US$460,000', NEW).replace('$464,000', NEW).replace('464,000', NEW.replace('US$','')).replace('460,000', NEW.replace('US$','')).replace('359,000', NEW.replace('US$',''))
 left = sorted(set(re.findall(r'US\$[\d,]+(?: per m2)?', t)))
 print('Pagina: https://www.propertiesincostarica.com/' + REL)
 print('  precios que quedan en la pagina: ' + ', '.join(left))
